@@ -4,6 +4,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import rehypeMermaid from 'rehype-mermaid';
 import { remarkMermaidPre } from './src/remark-mermaid-pre.ts';
+import { courseSync } from './src/course-sync-integration.ts';
 
 // Written by scripts/sync-content.ts, which `npm run build` and `npm run dev` run first.
 /** @type {{ slug: string; title: string }[]} */
@@ -19,6 +20,7 @@ export default defineConfig({
     rehypePlugins: [[rehypeMermaid, { strategy: 'inline-svg' }]],
   },
   integrations: [
+    courseSync(),
     starlight({
       title: 'Engineering courses',
       customCss: ['./src/styles/custom.css'],

@@ -15,8 +15,11 @@ npm run build                      # writes dist/
 ```
 
 `npm run dev` and `npm run build` first run `npm run sync`, which copies every course folder that
-holds a `CURRICULUM.md` into `src/content/docs/` (git-ignored). Edits inside a course folder show
-up after restarting `npm run dev`.
+holds a `CURRICULUM.md` into `src/content/docs/` (git-ignored). While `npm run dev` runs, a
+watcher re-syncs on every change to a course folder, so edits show up in the browser within
+seconds; a broken lesson is reported in the terminal and the last good content stays. A new
+course folder needs a restart, because the sidebar is read when the server starts. `npm run dev`
+clears Astro's content cache (`--force`) so pages are never served from a stale render.
 
 ## What the build enforces
 

@@ -7,7 +7,7 @@
   },
   "scripts": {
     "sync": "node scripts/sync-content.ts",
-    "dev": "npm run sync && astro dev",
+    "dev": "npm run sync && astro dev --force",
     "build": "npm run sync && astro build",
     "preview": "astro preview"
   },
