@@ -59,6 +59,8 @@ All must pass; report each result.
       its source line in the research record or its "course's view" label. A sentence with neither
       is removed.
 - [ ] **Length** — `wc -w` before and after; within 5%.
+- [ ] **Design level** — no library defaults, flags, config directives or version quirks unless the
+      lesson's point depends on one. List any you removed.
 - [ ] **Plain language** — the Key terms box has at most about 15 terms; each term is explained in
       plain words before (or as) it is named; no sentence introduces two new terms; terms an
       interviewer would not expect are said plainly instead. List any term you demoted.

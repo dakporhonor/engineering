@@ -204,6 +204,11 @@ voice without changing a fact.
   developers have built or used (notifications, uploads, login, a feed) over exotic ones. No single
   product setting — booking included — becomes the course's default; keep one only where it is a
   good fit for the concept.
+- **Design level, not implementation detail.** Teach the mechanism and its trade-off at the level an
+  interviewer probes: what happens, why, and what it costs. Name a tool only as the well-known
+  example of a pattern. Leave out library defaults, command-line flags, config directives, version
+  quirks and exact vendor settings, unless the lesson's point depends on that detail; then give it
+  once, dated. Exercises may use a real tool, but the lesson text does not teach the tool.
 - **Currency neutral.** Lessons write amounts without a currency symbol ("a 5,000 deposit"), so
   readers anywhere see themselves in the example. Where the unit matters, say "the currency's
   smallest unit" and give several at once (cents, pence, kobo). The Real case says "one currency"
