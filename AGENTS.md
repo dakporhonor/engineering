@@ -53,8 +53,8 @@ last_verified: 2026-11-29      # date facts and sources were last checked
 
 ### Sections, in this order
 
-1. **What breaks** — the concrete failure that makes the concept necessary. Start from a system that
-   works, then push it until it fails.
+1. **What breaks** — the concrete failure that makes the concept necessary, and why it matters in
+   system design. Short: about 150–250 words, one problem, no detours.
    **Key terms box** — right after What breaks, a `:::note[Key terms]` box (format below) defining
    every technical term the lesson uses, one plain sentence each, the way you would say it in an
    interview. It is the reader's vocabulary for the topic; the text still defines a term where it
@@ -69,8 +69,8 @@ last_verified: 2026-11-29      # date facts and sources were last checked
    cut one diagram into parts just because it is wide.
 4. **Real case** — how Roost met this problem, written as a pattern (see the rules above). Omit the
    section, do not invent one, when Roost has no real case.
-5. **Trade-offs** — what each option costs and when you would choose differently. Every
-   recommendation names its cost.
+5. **Trade-offs** — each one a short "X or Y?": what you gain, what it costs, and when you would
+   choose the other. Two to four sentences each; no detail the choice does not depend on.
 6. **Drill** — at least two interview questions and one hands-on exercise, in the format below.
    The first tests the cold answer; the second tests a follow-up, redirect or twist, the way a
    real interviewer pushes past the first answer.
@@ -219,6 +219,9 @@ voice without changing a fact.
 - **Well researched.** Facts come from primary sources — papers, official docs, engineering blogs
   of the company that built the thing. Cite them in Further reading. Never write a fact from memory
   that you have not checked.
+- **A lesson, not a paper.** No citations or standard numbers in the text (no "RFC 7766", no
+  "§ 4.2"). Sources live in Further reading. The text may say who says something when that matters
+  to the reader ("the TCP standard", "Google's SRE book").
 - **Date volatile facts.** Model prices, context windows, library versions and cloud limits change
   monthly. State the date next to the number and update `last_verified`.
 - **Honest about gaps.** Where the real case is single-region or small-scale, say so. Never let a

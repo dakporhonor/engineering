@@ -59,6 +59,8 @@ All must pass; report each result.
       its source line in the research record or its "course's view" label. A sentence with neither
       is removed.
 - [ ] **Length** — `wc -w` before and after; within 5%.
+- [ ] **Shape** — What breaks is about 150–250 words; each trade-off is a short "X or Y?" with gain,
+      cost and when to choose the other; no citations or standard numbers in the text.
 - [ ] **Design level** — no library defaults, flags, config directives or version quirks unless the
       lesson's point depends on one. List any you removed.
 - [ ] **Plain language** — the Key terms box has at most about 15 terms; each term is explained in
