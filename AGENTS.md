@@ -188,7 +188,9 @@ voice without changing a fact.
   from the client side and a framework; assume nothing about servers, databases or distributed
   systems. Bridge from what a frontend engineer already knows when it helps.
 
-- **Plain language first — the course's promise.** Explain the idea in plain words, then name it.
+- **Plain language first — the course's promise.** The key terms are what make the reader
+  technically sound; the plain explanation is what keeps them from being jargon. So never avoid a
+  term an interviewer expects: explain the idea in plain words, then name it.
   Introduce a technical term only if an interviewer would expect the reader to use it; otherwise
   say it plainly and never name it. No sentence introduces more than one new term. The Key terms box
   holds at most about 15 terms: the vocabulary the reader needs for this topic's interview, not
