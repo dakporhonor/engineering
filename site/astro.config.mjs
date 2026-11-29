@@ -27,6 +27,7 @@ export default defineConfig({
       title: 'Engineering courses',
       customCss: ['./src/styles/custom.css'],
       routeMiddleware: './src/route-data.ts',
+      components: { PageTitle: './src/components/PageTitle.astro' },
       sidebar: courses.map((c) => ({
         label: c.title,
         items: [{ autogenerate: { directory: `engineering/${c.slug}` } }],

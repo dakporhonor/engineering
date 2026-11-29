@@ -33,6 +33,18 @@ function withFrontmatter(data: Record<string, unknown>, body: string): string {
   return `---\n${stringify(data)}---\n${body}`;
 }
 
+// Reading time from the prose: code and diagram blocks, HTML tags and Markdown
+// marks are left out; 200 words a minute suits careful technical reading.
+const WORDS_PER_MINUTE = 200;
+function readMinutes(body: string): number {
+  const prose = body
+    .replace(/^```[\s\S]*?^```$/gm, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/[#*_`|>:\-\[\]()]/g, ' ');
+  const words = prose.split(/\s+/).filter((w) => /\w/.test(w)).length;
+  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+}
+
 function discoverCourses(root: string): string[] {
   return readdirSync(root, { withFileTypes: true })
     .filter((d) => d.isDirectory() && !d.name.startsWith('.') && !SKIP.has(d.name))
@@ -87,6 +99,7 @@ function syncCourse(root: string, slug: string, outDir: string): Course {
       ...data,
       description: data.description ?? `Part ${lesson.part} · ${title}`,
       sidebar: { label: `${lesson.id} ${lesson.title}`, order },
+      read_minutes: readMinutes(body),
     };
     // A draft is readable but marked as unreviewed, and kept out of search
     // engines. Setting status: reviewed removes both.

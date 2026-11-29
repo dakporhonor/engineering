@@ -67,6 +67,12 @@ radio buttons and CSS so they switch without JavaScript. Wrap the blocks in
 `<div class="code-tabs">` … `</div>` with blank lines around each fence, as for slides. A tab is
 labelled from its fence language (`ts` → TypeScript, `python` → Python).
 
+## Reading time
+
+Each lesson shows "About N min read" under its title. The sync step works it out from the prose
+(code and diagrams left out) at 200 words a minute, so it is never written by hand
+(`readMinutes` in `scripts/sync-content.ts`, shown by `src/components/PageTitle.astro`).
+
 ## Drafts
 
 A lesson with `status: draft` is published with a banner saying it has not been reviewed, and a

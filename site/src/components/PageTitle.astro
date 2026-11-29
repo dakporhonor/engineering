@@ -1,0 +1,18 @@
+---
+// Starlight's page title, plus the estimated reading time that
+// scripts/sync-content.ts works out for each lesson.
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+
+const minutes = (Astro.locals.starlightRoute.entry.data as { read_minutes?: number }).read_minutes;
+---
+
+<Default />
+{minutes && <p class="read-time">About {minutes} min read</p>}
+
+<style>
+  .read-time {
+    margin-top: 0.25rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+</style>
