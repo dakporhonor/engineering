@@ -14,6 +14,8 @@ import { validateLesson } from '../src/lesson-schema.ts';
 export type Course = { slug: string; title: string; lessons: { id: string; slug: string }[]; listed: number };
 
 const SKIP = new Set(['site', 'docs', 'node_modules']);
+const DRAFT_BANNER =
+  'Draft — this lesson has not been reviewed yet. Its facts are sourced, but read it with a critical eye.';
 const COURSE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const LESSON_FILE = /^(\d+\.\d+)-([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/;
 
@@ -81,11 +83,17 @@ function syncCourse(root: string, slug: string, outDir: string): Course {
     seenSlugs.set(lessonSlug, file);
 
     const order = lessonIds.indexOf(lesson.id) + 1;
-    const out = {
+    const out: Record<string, unknown> = {
       ...data,
       description: data.description ?? `Part ${lesson.part} · ${title}`,
       sidebar: { label: `${lesson.id} ${lesson.title}`, order },
     };
+    // A draft is readable but marked as unreviewed, and kept out of search
+    // engines. Setting status: reviewed removes both.
+    if (lesson.status === 'draft') {
+      out.banner = { content: DRAFT_BANNER };
+      out.head = [...((data.head as unknown[]) ?? []), { tag: 'meta', attrs: { name: 'robots', content: 'noindex' } }];
+    }
     writeFileSync(join(outDir, `${lessonSlug}.md`), withFrontmatter(out, body));
     lessons.push({ id: lesson.id, slug: lessonSlug, order });
   }

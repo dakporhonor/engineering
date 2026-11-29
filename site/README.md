@@ -29,6 +29,12 @@ clears Astro's content cache (`--force`) so pages are never served from a stale 
 - **Diagrams.** Every `mermaid` fence is rendered to inline SVG. A diagram with a syntax error
   stops the build and names the synced file (`src/content/docs/engineering/<course>/<slug>.md`).
 
+## Drafts
+
+A lesson with `status: draft` is published with a banner saying it has not been reviewed, and a
+`noindex` tag so search engines leave it out. Set `status: reviewed` (after reading it) and both go
+on the next deploy.
+
 ## Checks
 
 No automated tests yet. To see the gates fail on purpose:
