@@ -123,9 +123,10 @@ communication (how to answer, how to estimate) normally has none.
 
 ### Mock interview format
 
-Any course may show a scripted interview session. It uses this exact shape, for every topic, so a
-program — the planned AI interviewer and its knowledge bank — can split it into steps, turns and
-coaching notes:
+A scripted interview session appears only where the owner asks for one — today, lesson 0.2 of the
+system design course. Other lessons do not add one; their interview practice is the Drill. When a
+session is used, it takes this exact shape, so a program — the planned AI interviewer and its
+knowledge bank — can split it into steps, turns and coaching notes:
 
 ```markdown
 <div class="mock-interview">
