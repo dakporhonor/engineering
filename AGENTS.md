@@ -160,6 +160,14 @@ voice without changing a fact.
 - **Simple technical terms.** Write so the reader can explain it aloud in an interview. Define a
   term the first time it appears; one concept, one word, throughout a course.
 - **Derive, do not list.** Every pattern is introduced by the failure it fixes.
+- **Any system, not one product.** The course teaches how to design any system; it is not "how to
+  build a booking platform". Each lesson's running example is the system that best shows its
+  concept — a chat app, a feed, a payments flow, a video service, a ride-hailing map, an AI
+  assistant — and examples vary from lesson to lesson. A booking or salon setting is used only
+  when it is genuinely the best fit, and never as the course's default.
+- **Roost is a source of cases, not the subject.** The Real case section may draw on any Roost
+  subsystem — scheduling, payments and money, messaging and channels, the AI agent, metrics,
+  records — not only booking. Roost never supplies a lesson's running example.
 - **Well researched.** Facts come from primary sources — papers, official docs, engineering blogs
   of the company that built the thing. Cite them in Further reading. Never write a fact from memory
   that you have not checked.

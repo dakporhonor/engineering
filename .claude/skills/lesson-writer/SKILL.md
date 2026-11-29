@@ -37,6 +37,8 @@ them — read them.
 
 ## 3. Find the real case (only when the curriculum names one)
 
+- Roost has many subsystems (scheduling, payments and money, messaging, the AI agent, metrics,
+  records); use whichever one really met this concept.
 - Read the Roost repo read-only — its `product-development/` design and core-domain docs and the
   app `AGENTS.md` files — to understand what problem was met and why it was solved that way.
 - Rewrite it as a pattern: the problem, the design choice, the trade-off, what would change at
