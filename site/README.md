@@ -34,3 +34,17 @@ No automated tests yet. To see the gates fail on purpose:
   lesson file.
 - Broken diagram: end a `mermaid` fence with `A -->`, then `npm run build` — exits 1 with
   "Parse error" naming the file.
+- Search: `npm run build && npm run preview`, open search, type "deep dive" — lesson 0.2 is the
+  first result.
+- No JavaScript: disable JavaScript in the browser and open lesson 0.2 — text, the diagram and
+  every `<details>` answer still work.
+- Mobile performance: with `npm run preview` running,
+  `npx lighthouse@13.6.0 http://localhost:4321/engineering/system-design/how-to-answer-a-design-question/ --form-factor=mobile --only-categories=performance`.
+
+## Results
+
+| Date | Check | Result |
+|------|-------|--------|
+| 2026-11-29 | Lighthouse mobile performance, lesson 0.2, local preview (simulated throttling) | 100 — FCP 1.4 s, LCP 1.4 s, TBT 0 ms, CLS 0 |
+| 2026-11-29 | Search "deep dive" | lesson 0.2 first, then the curriculum |
+| 2026-11-29 | JavaScript off, 390 px wide | diagram visible, model answer opens |
