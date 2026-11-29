@@ -95,7 +95,8 @@ lines at most), runnable, no framework scaffolding.
 - **Application logic** (a rate limiter, a retry, an idempotent handler, a worker) is always written
   twice, in **TypeScript** and **Python**, as tabs. The two versions do the same thing. When the
   example is an HTTP endpoint, the Python version uses **FastAPI** and the TypeScript version uses
-  **Express**. Format:
+  **NestJS**. Show the NestJS controller (and service, if the logic lives there), not the module
+  and bootstrap; say so in one line under the tabs. Format:
 
   ````markdown
   <div class="code-tabs">
