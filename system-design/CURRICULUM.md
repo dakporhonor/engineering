@@ -1,4 +1,4 @@
-# System Design — From First Principles to Any Interview
+# System Design — From First Principles
 
 A practical course that takes a full-stack AI engineer from beginner to advanced system design,
 anchored in a real production system (Roost) and finished with interview mocks.
