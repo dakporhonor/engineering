@@ -2,6 +2,8 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import rehypeMermaid from 'rehype-mermaid';
+import { remarkMermaidPre } from './src/remark-mermaid-pre.ts';
 
 // Written by scripts/sync-content.ts, which `npm run build` and `npm run dev` run first.
 /** @type {{ slug: string; title: string }[]} */
@@ -11,9 +13,15 @@ export default defineConfig({
   site: 'https://blog.viaroost.com',
   // One course list, at the root.
   redirects: { '/engineering': '/' },
+  // Diagrams become inline SVG at build time, so no script is needed to see them.
+  markdown: {
+    remarkPlugins: [remarkMermaidPre],
+    rehypePlugins: [[rehypeMermaid, { strategy: 'inline-svg' }]],
+  },
   integrations: [
     starlight({
       title: 'Engineering courses',
+      customCss: ['./src/styles/custom.css'],
       sidebar: courses.map((c) => ({
         label: c.title,
         items: [{ autogenerate: { directory: `engineering/${c.slug}` } }],

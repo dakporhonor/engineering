@@ -1,0 +1,11 @@
+/* Mermaid draws dark lines and text, so every diagram sits on a light panel,
+   readable in both the light and the dark theme. */
+.sl-markdown-content svg[aria-roledescription] {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: #ffffff;
+}
