@@ -16,6 +16,7 @@
     "@astrojs/starlight": "0.43.2",
     "@types/mdast": "4.0.4",
     "astro": "7.4.13",
+    "astro-og-canvas": "0.13.3",
     "playwright": "1.65.1",
     "rehype-mermaid": "3.0.0",
     "unist-util-visit": "5.2.0",

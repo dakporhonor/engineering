@@ -22,6 +22,7 @@ export default defineConfig({
     starlight({
       title: 'Engineering courses',
       customCss: ['./src/styles/custom.css'],
+      routeMiddleware: './src/route-data.ts',
       sidebar: courses.map((c) => ({
         label: c.title,
         items: [{ autogenerate: { directory: `engineering/${c.slug}` } }],
