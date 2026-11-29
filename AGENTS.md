@@ -89,8 +89,9 @@ after the term, e.g. **Requests per second (QPS)**.
 
 ### Code
 
-Code appears only where it shows the mechanism better than words or a diagram: short (about 20
-lines at most), runnable, no framework scaffolding.
+Code is optional. It appears only where it shows the mechanism better than words or a diagram:
+short (about 20 lines at most), runnable, no framework scaffolding. A lesson about method or
+communication (how to answer, how to estimate) normally has none.
 
 - **Application logic** (a rate limiter, a retry, an idempotent handler, a worker) is always written
   twice, in **TypeScript** and **Python**, as tabs. The two versions do the same thing. When the

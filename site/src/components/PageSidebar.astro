@@ -1,0 +1,74 @@
+---
+// Starlight's right sidebar ("On this page"), plus the lesson's Key terms as a
+// collapsible panel, open by default. It only shows where the right sidebar
+// does (72rem and wider); narrower screens see the box inside the lesson.
+import Default from '@astrojs/starlight/components/PageSidebar.astro';
+
+const terms =
+  (Astro.locals.starlightRoute.entry.data as { key_terms?: { term: string; definition: string }[] }).key_terms ?? [];
+
+// Definitions are one line of Markdown: escape it, then allow bold and code.
+const inline = (text: string) =>
+  text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+---
+
+<Default />
+{
+  terms.length > 0 && (
+    <details class="key-terms-panel" open>
+      <summary>Key terms ({terms.length})</summary>
+      <dl>
+        {terms.map(({ term, definition }) => (
+          <>
+            <dt set:html={inline(term)} />
+            <dd set:html={inline(definition)} />
+          </>
+        ))}
+      </dl>
+    </details>
+  )
+}
+
+<style>
+  .key-terms-panel {
+    display: none;
+    /* Same width as Starlight's own sidebar content, so long definitions wrap. */
+    width: calc(var(--sl-sidebar-width) - 2 * var(--sl-sidebar-pad-x));
+    margin: 0 var(--sl-sidebar-pad-x) 1rem;
+    overflow-wrap: anywhere;
+    padding-top: 1rem;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+  @media (min-width: 72rem) {
+    .key-terms-panel {
+      display: block;
+    }
+  }
+  summary {
+    cursor: pointer;
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-h5);
+    font-weight: 600;
+  }
+  dl {
+    max-height: 60vh;
+    overflow-y: auto;
+    margin-top: 0.5rem;
+    padding-right: 0.25rem;
+    font-size: var(--sl-text-xs);
+  }
+  dt {
+    margin-top: 0.6rem;
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+  dd {
+    margin: 0.1rem 0 0;
+    color: var(--sl-color-gray-3);
+  }
+</style>

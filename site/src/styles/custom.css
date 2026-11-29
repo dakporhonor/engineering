@@ -78,6 +78,10 @@
 .sl-markdown-content .code-tabs-panel {
   order: 1;
   flex: 0 0 100%;
+  /* A flex item will not shrink below its widest line unless told to; without
+     this a long code line pushes the block out of the column. */
+  min-width: 0;
+  max-width: 100%;
   display: none;
   margin-top: 0.5rem;
 }
@@ -129,4 +133,12 @@
   border-radius: 0.375rem;
   background: var(--sl-color-gray-6);
   font-size: var(--sl-text-sm);
+}
+
+/* Where the right sidebar shows the Key terms panel, the box in the lesson
+   would repeat it, so hide the box there (see components/PageSidebar.astro). */
+@media (min-width: 72rem) {
+  .sl-markdown-content aside[aria-label='Key terms'] {
+    display: none;
+  }
 }

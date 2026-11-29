@@ -10,7 +10,10 @@ import { lessonSchema } from './lesson-schema.ts';
 export const collections = {
   docs: defineCollection({
     loader: docsLoader(),
-    // read_minutes is not part of the lesson contract: the sync step works it out.
-    schema: docsSchema({ extend: lessonSchema.partial().extend({ read_minutes: z.number().int().optional() }) }),
+    // read_minutes and key_terms are not part of the lesson contract: the sync step works them out.
+    schema: docsSchema({ extend: lessonSchema.partial().extend({
+      read_minutes: z.number().int().optional(),
+      key_terms: z.array(z.object({ term: z.string(), definition: z.string() })).optional(),
+    }) }),
   }),
 };

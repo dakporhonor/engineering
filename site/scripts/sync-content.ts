@@ -45,6 +45,20 @@ function readMinutes(body: string): number {
   return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
 }
 
+// The lesson's Key terms box, as a list the right sidebar can show. The box
+// stays in the text too, for screens too narrow for a right sidebar.
+// Each line is `- **Term** — definition.`
+function keyTerms(body: string): { term: string; definition: string }[] {
+  const box = body.match(/^:::note\[Key terms\]\n([\s\S]*?)^:::$/m);
+  if (!box) return [];
+  const terms: { term: string; definition: string }[] = [];
+  for (const line of box[1].split('\n')) {
+    const m = line.match(/^- \*\*(.+?)\*\*\s+—\s+(.+)$/);
+    if (m) terms.push({ term: m[1], definition: m[2] });
+  }
+  return terms;
+}
+
 function discoverCourses(root: string): string[] {
   return readdirSync(root, { withFileTypes: true })
     .filter((d) => d.isDirectory() && !d.name.startsWith('.') && !SKIP.has(d.name))
@@ -100,6 +114,7 @@ function syncCourse(root: string, slug: string, outDir: string): Course {
       description: data.description ?? `Part ${lesson.part} · ${title}`,
       sidebar: { label: `${lesson.id} ${lesson.title}`, order },
       read_minutes: readMinutes(body),
+      key_terms: keyTerms(body),
     };
     // A draft is readable but marked as unreviewed, and kept out of search
     // engines. Setting status: reviewed removes both.
