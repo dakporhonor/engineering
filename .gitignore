@@ -6,3 +6,4 @@ site/src/generated/
 .private/
 .superpowers/
 .DS_Store
+.claude/settings.local.json
