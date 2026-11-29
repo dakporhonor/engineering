@@ -57,6 +57,9 @@ last_verified: 2026-11-29      # date facts and sources were last checked
    works, then push it until it fails.
 2. **Mental model** — one sentence or picture the reader can hold in their head.
 3. **Diagram** — Mermaid source in a fenced `mermaid` block. Never an image of a diagram.
+   Horizontal by default (`flowchart LR`, `direction LR`), unless the shape makes that unreadable.
+   A diagram must stay readable in a ~600 px column: when it would not, split it into slides
+   (`<div class="slides">` holding one small titled `mermaid` block per slide; see `site/README.md`).
 4. **Real case** — how Roost met this problem, written as a pattern (see the rules above). Omit the
    section, do not invent one, when Roost has no real case.
 5. **Trade-offs** — what each option costs and when you would choose differently. Every

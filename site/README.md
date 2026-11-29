@@ -29,6 +29,37 @@ clears Astro's content cache (`--force`) so pages are never served from a stale 
 - **Diagrams.** Every `mermaid` fence is rendered to inline SVG. A diagram with a syntax error
   stops the build and names the synced file (`src/content/docs/engineering/<course>/<slug>.md`).
 
+## Diagrams
+
+Every `mermaid` block renders to inline SVG on a light panel. A diagram never shrinks below 70% of
+its natural size; a wider one scrolls sideways inside its own frame (`src/rehype-diagram-frame.ts`).
+Draw diagrams horizontal and small. For a mechanism too big for one, use slides — pure CSS, so they
+work without JavaScript; on a phone they stack:
+
+````markdown
+<div class="slides">
+
+```mermaid
+---
+title: "1 · First step"
+---
+flowchart LR
+  A --> B
+```
+
+```mermaid
+---
+title: "2 · Next step"
+---
+flowchart LR
+  B --> C
+```
+
+</div>
+````
+
+The blank lines around each block matter: without them the fences are not read as Markdown.
+
 ## Drafts
 
 A lesson with `status: draft` is published with a banner saying it has not been reviewed, and a

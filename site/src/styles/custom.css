@@ -1,11 +1,47 @@
-/* Mermaid draws dark lines and text, so every diagram sits on a light panel,
-   readable in both the light and the dark theme. */
-.sl-markdown-content svg[aria-roledescription] {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin-inline: auto;
-  padding: 1rem;
+/* Diagrams. Mermaid draws dark lines and text, so every diagram sits on a light
+   panel, readable in both the light and the dark theme. The frame scrolls
+   sideways when a diagram is wider than the column (see rehype-diagram-frame). */
+.sl-markdown-content .diagram {
+  overflow-x: auto;
   border-radius: 0.5rem;
   background: #ffffff;
+  padding: 1rem;
+}
+.sl-markdown-content .diagram > svg {
+  display: block;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* Slides: a run of small diagrams shown one at a time, swiped or scrolled
+   sideways. Pure CSS, so it works without JavaScript. Author it as
+   <div class="slides"> with one mermaid block per slide, each with a title. */
+.sl-markdown-content .slides {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  align-items: flex-start;
+  padding-bottom: 0.5rem;
+}
+.sl-markdown-content .slides > .diagram {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  margin: 0;
+}
+.sl-markdown-content .slides::after {
+  content: '';
+  flex: 0 0 1px;
+}
+
+/* On a narrow screen a slide would scroll sideways inside a carousel that also
+   scrolls sideways. Stack the slides instead; each still scrolls on its own. */
+@media (max-width: 50rem) {
+  .sl-markdown-content .slides {
+    display: block;
+    overflow-x: visible;
+  }
+  .sl-markdown-content .slides > .diagram + .diagram {
+    margin-top: 1rem;
+  }
 }
