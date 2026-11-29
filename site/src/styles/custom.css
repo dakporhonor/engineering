@@ -45,3 +45,45 @@
     margin-top: 1rem;
   }
 }
+
+/* Code tabs: radio buttons and labels, so a reader can switch between the
+   TypeScript and Python versions without JavaScript (see remark-code-tabs). */
+.sl-markdown-content .code-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.25rem;
+}
+.sl-markdown-content .code-tabs-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.sl-markdown-content .code-tabs-label {
+  order: 0;
+  margin: 0;
+  padding: 0.35rem 0.9rem;
+  border-bottom: 2px solid transparent;
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.sl-markdown-content .code-tabs-input:checked + .code-tabs-label {
+  border-bottom-color: var(--sl-color-accent);
+  color: var(--sl-color-white);
+}
+.sl-markdown-content .code-tabs-input:focus-visible + .code-tabs-label {
+  outline: 2px solid var(--sl-color-accent);
+}
+.sl-markdown-content .code-tabs-panel {
+  order: 1;
+  flex: 0 0 100%;
+  display: none;
+  margin-top: 0.5rem;
+}
+.sl-markdown-content .code-tabs-input:nth-of-type(1):checked ~ .code-tabs-panel:nth-of-type(1),
+.sl-markdown-content .code-tabs-input:nth-of-type(2):checked ~ .code-tabs-panel:nth-of-type(2),
+.sl-markdown-content .code-tabs-input:nth-of-type(3):checked ~ .code-tabs-panel:nth-of-type(3),
+.sl-markdown-content .code-tabs-input:nth-of-type(4):checked ~ .code-tabs-panel:nth-of-type(4) {
+  display: block;
+}

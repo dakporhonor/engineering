@@ -87,6 +87,35 @@ One term per line, in the order the lesson uses them. Each definition is one sen
 say aloud. Use the course's one word per concept; a synonym an interviewer may use goes in brackets
 after the term, e.g. **Requests per second (QPS)**.
 
+### Code
+
+Code appears only where it shows the mechanism better than words or a diagram: short (about 20
+lines at most), runnable, no framework scaffolding.
+
+- **Application logic** (a rate limiter, a retry, an idempotent handler, a worker) is always written
+  twice, in **TypeScript** and **Python**, as tabs. The two versions do the same thing. When the
+  example is an HTTP endpoint, the Python version uses **FastAPI** and the TypeScript version uses
+  **Express**. Format:
+
+  ````markdown
+  <div class="code-tabs">
+
+  ```ts
+  ...
+  ```
+
+  ```python
+  ...
+  ```
+
+  </div>
+  ````
+
+- **Data** is SQL (PostgreSQL dialect). **The wire** is curl and raw HTTP. **Infrastructure** is the
+  real config (nginx, YAML), only when the lesson is about that piece. These are single-language.
+- **Pseudocode** only when the language does not matter (an algorithm in the abstract).
+- Exercises give the interface and the tests, never the solution code.
+
 ### Drill format
 
 Plain Markdown, so it works in any site engine:

@@ -62,6 +62,9 @@ reading. File: `<course>/lessons/<id>-<slug>.md`.
 
 - **What breaks** starts from a system that works and pushes it until it fails. The concept enters
   as the fix.
+- **Code** follows `AGENTS.md` § "Code": application logic always in TypeScript and Python as
+  `code-tabs` (FastAPI and Express for endpoints), SQL for data, curl for the wire. Run both
+  versions before handing back; they must do the same thing.
 - **Key terms** go in a `:::note[Key terms]` box right after What breaks (format in `AGENTS.md`):
   every technical term the lesson uses, one plain sentence each, in the order the lesson uses them.
   The reader is a frontend or self-taught engineer learning to speak the language in interviews.

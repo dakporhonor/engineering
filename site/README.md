@@ -60,6 +60,13 @@ flowchart LR
 
 The blank lines around each block matter: without them the fences are not read as Markdown.
 
+## Code tabs
+
+Application code is shown in TypeScript and Python as tabs (`src/remark-code-tabs.ts`), built from
+radio buttons and CSS so they switch without JavaScript. Wrap the blocks in
+`<div class="code-tabs">` … `</div>` with blank lines around each fence, as for slides. A tab is
+labelled from its fence language (`ts` → TypeScript, `python` → Python).
+
 ## Drafts
 
 A lesson with `status: draft` is published with a banner saying it has not been reviewed, and a
