@@ -24,7 +24,7 @@ export default defineConfig({
   integrations: [
     courseSync(),
     starlight({
-      title: 'Engineering courses',
+      title: 'Engineering',
       customCss: ['./src/styles/custom.css'],
       routeMiddleware: './src/route-data.ts',
       components: { PageTitle: './src/components/PageTitle.astro' },

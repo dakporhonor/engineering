@@ -21,7 +21,7 @@ export const { getStaticPaths, GET } = await OGImageRoute({
     const title = titleFor(page.title);
     return {
       title: title.text,
-      description: page.description ?? 'Engineering courses',
+      description: page.description ?? 'Engineering',
       bgGradient: [[24, 24, 27]],
       border: { color: [99, 102, 241], width: 16, side: 'inline-start' },
       padding: 80,

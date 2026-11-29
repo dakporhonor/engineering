@@ -122,7 +122,7 @@ function rootPage(courses: Course[]): string {
   });
   const body = courses.length ? items.join('\n') : 'No courses yet.';
   return withFrontmatter(
-    { title: 'Engineering courses', description: 'Self-paced engineering courses, written from first principles.' },
+    { title: 'Courses', description: 'Self-paced engineering courses, written from first principles.' },
     `\nSelf-paced engineering courses. Each one starts from what breaks, then derives the fix.\n\n${body}\n`,
   );
 }
