@@ -188,8 +188,12 @@ voice without changing a fact.
   from the client side and a framework; assume nothing about servers, databases or distributed
   systems. Bridge from what a frontend engineer already knows when it helps.
 
-- **Simple technical terms.** Write so the reader can explain it aloud in an interview. Define a
-  term the first time it appears; one concept, one word, throughout a course.
+- **Plain language first — the course's promise.** Explain the idea in plain words, then name it.
+  Introduce a technical term only if an interviewer would expect the reader to use it; otherwise
+  say it plainly and never name it. No sentence introduces more than one new term. The Key terms box
+  holds at most about 15 terms: the vocabulary the reader needs for this topic's interview, not
+  every word the lesson touches. One concept, one word, throughout a course. A reader with no
+  formal training must finish the lesson without feeling buried.
 - **Derive, do not list.** Every pattern is introduced by the failure it fixes.
 - **Any system, not one product.** The course teaches how to design any system; it is not "how to
   build a booking platform". Each lesson's running example is the system that best shows its

@@ -59,6 +59,9 @@ All must pass; report each result.
       its source line in the research record or its "course's view" label. A sentence with neither
       is removed.
 - [ ] **Length** — `wc -w` before and after; within 5%.
+- [ ] **Plain language** — the Key terms box has at most about 15 terms; each term is explained in
+      plain words before (or as) it is named; no sentence introduces two new terms; terms an
+      interviewer would not expect are said plainly instead. List any term you demoted.
 - [ ] **Voice** — read three paragraphs aloud against `.private/voice.md`. Each must sound like the
       owner explaining it to a colleague, not like a magazine.
 - [ ] **Contract and build** — `cd site && npm run build` passes.

@@ -67,7 +67,9 @@ reading. File: `<course>/lessons/<id>-<slug>.md`.
 - **Code** follows `AGENTS.md` § "Code": application logic always in TypeScript and Python as
   `code-tabs` (FastAPI and NestJS for endpoints), SQL for data, curl for the wire. Run both
   versions before handing back; they must do the same thing.
-- **Key terms** go in a `:::note[Key terms]` box right after What breaks (format in `AGENTS.md`):
+- **Plain language first** (`AGENTS.md` Writing standard): explain the idea in plain words, then
+  name it; name a term only if an interviewer expects it; one new term per sentence at most.
+- **Key terms** (at most about 15) go in a `:::note[Key terms]` box right after What breaks (format in `AGENTS.md`):
   every technical term the lesson uses, one plain sentence each, in the order the lesson uses them.
   The reader is a frontend or self-taught engineer learning to speak the language in interviews.
   Each definition is checked against the sources like any other fact.

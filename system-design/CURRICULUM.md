@@ -8,8 +8,10 @@ explain what you have built in simple technical terms.
 
 **Audience:** anyone who ships product but has not been formally taught system design,
 self-taught engineers, frontend engineers moving to full-stack, or anyone preparing for system
-design interviews. These notes present the subject from first principles, without the jargon and
-complexity that make it overwhelming, so you walk into an interview comfortable.
+design interviews. These notes build each subject from first principles, in plain language. A
+technical term appears only when you need it for an interview, and it is explained in plain words
+before it is named, so the subject never becomes overwhelming and you walk into an interview
+comfortable.
 
 ---
 
