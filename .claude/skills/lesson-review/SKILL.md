@@ -61,6 +61,8 @@ All must pass; report each result.
 - [ ] **Length** — `wc -w` before and after; within 5%.
 - [ ] **Shape** — What breaks is about 150–250 words; each trade-off is a short "X or Y?" with gain,
       cost and when to choose the other; no citations or standard numbers in the text.
+- [ ] **Abbreviations** — every abbreviation in the Key terms box and at its first use in the text
+      carries its full name, e.g. TCP (Transmission Control Protocol).
 - [ ] **Design level** — no library defaults, flags, config directives or version quirks unless the
       lesson's point depends on one. List any you removed.
 - [ ] **Plain language** — the Key terms box has at most about 15 terms; each term is explained in

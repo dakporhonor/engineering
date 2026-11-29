@@ -86,7 +86,9 @@ last_verified: 2026-11-29      # date facts and sources were last checked
 :::
 ```
 
-One term per line, in the order the lesson uses them. Each definition is one sentence a reader can
+One term per line, in the order the lesson uses them. An abbreviation always carries its full name:
+**TCP (Transmission Control Protocol)**, **QPS (queries per second)** — in the box and where the text
+first uses it. Each definition is one sentence a reader can
 say aloud. Use the course's one word per concept; a synonym an interviewer may use goes in brackets
 after the term, e.g. **Requests per second (QPS)**.
 
