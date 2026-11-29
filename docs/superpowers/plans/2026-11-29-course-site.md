@@ -182,7 +182,10 @@ system-design/lessons/0.2-how-to-answer-a-design-question.md
     - `<slug>.md` per lesson, slug = filename minus `<id>-` and `.md`; original frontmatter kept,
       plus `sidebar.order` = 1 + index of its id in `lessonIds`, `sidebar.label` = `"<id> <title>"`,
       and `description` = `"Part <part> · <course title>"` when absent.
-  - `<outDocs>/engineering/index.md` — title `Engineering courses`, a bullet link per course.
+  - `<outDocs>/index.md` — the site root `/`: title `Engineering courses`, one bullet per course
+    linking `/engineering/<course>/` with its title and lesson count.
+    The root never 404s. `/engineering/` redirects to `/` (Astro `redirects` in
+    `astro.config.mjs`), so there is one course list, not two.
   - `outCourses` JSON: `Course[]`. `outDocs` is wiped before writing.
   - Failure cases (each throws, naming the file): invalid frontmatter (via `validateLesson`), file
     name id ≠ frontmatter `id`, lesson id absent from the curriculum, two lessons sharing an id or
@@ -191,7 +194,7 @@ system-design/lessons/0.2-how-to-answer-a-design-question.md
 - [ ] **Step 1: Write failing tests** in `sync-content.test.ts` (outputs to a `mkdtemp` dir):
   good fixture → returns one course `demo` with lessons ordered `0.1, 0.2, 1.10`; files
   `engineering/demo/index.md` and each `<slug>.md` exist; `1.10`'s copy has `order: 3`;
-  `engineering/index.md` links `/engineering/demo/`. Broken fixture → throws matching
+  root `index.md` links `/engineering/demo/`. Broken fixture → throws matching
   `/level/` and the broken file's name. Renamed-file case (id `0.2` in a file named `0.3-x.md`)
   throws `/does not match/`.
 - [ ] **Step 2: Run** `node --test site/tests/sync-content.test.ts` — expected FAIL.
@@ -302,7 +305,7 @@ system-design/lessons/0.2-how-to-answer-a-design-question.md
 - Modify: `site/tests/dist.test.ts`, `site/README.md`
 
 - [ ] **Step 1: Dist assertions**: `dist/pagefind/pagefind-entry.json` exists and reports
-  `page_count >= 3` (engineering index, curriculum, lesson 0.2); lesson 0.2 HTML carries
+  `page_count >= 3` (root, curriculum, lesson 0.2); lesson 0.2 HTML carries
   `data-pagefind-body`.
 - [ ] **Step 2: Search check by hand** — `npm --prefix site run build && npx --prefix site astro
   preview`, search "deep dive", lesson 0.2 is a result.
