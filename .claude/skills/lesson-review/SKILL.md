@@ -14,7 +14,13 @@ and should be able to say every idea aloud in an interview.
 - The lesson file and its research record, `.private/research/<id>.md`.
 - `AGENTS.md` § "The lesson contract" and § "Writing standard".
 - `.private/voice.md` — the owner's voice. It is private (it quotes the owner), so it is never
-  committed. **If it is missing, stop and ask the owner for it.**
+  committed. It is a provisional guide that the owner will improve; lessons are revised when it
+  changes, so never wait on it. If the file is missing, use the fallback register below and say so
+  in the hand-back.
+
+  **Fallback register:** plain and understated; short sentences, a long one only for a chain of
+  cause; decisions and verdicts in one line; blunt without being rude; asks the question a reader
+  would ask, then answers it; no hype, jokes, slogans or motivational endings.
 - Copy the lesson to `<scratchpad>/<id>-before.md` before the first edit. The fact check compares
   against it.
 
@@ -60,7 +66,10 @@ All must pass; report each result.
 ## 4. Hand back
 
 Tell the owner, per section: what changed and why, in one line each. Then the check results, the
-word counts, and any LOST/ADDED line from the fact check with its explanation. Leave `status: draft`;
+word counts, any LOST/ADDED line from the fact check with its explanation, and the voice version
+used (the version line at the top of `.private/voice.md`, or "fallback register"), so lessons can
+be revised when the guide improves. An unsourced claim that was already in the lesson is listed
+for the owner, not fixed here; it never blocks the hand-back. Leave `status: draft`;
 commit only when asked.
 
 ## Signs the edit went wrong
