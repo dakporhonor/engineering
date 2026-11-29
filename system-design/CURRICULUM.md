@@ -6,9 +6,10 @@ anchored in a real production system (Roost) and finished with interview mocks.
 **Goal:** after this course you can design any system on a whiteboard, defend every trade-off, and
 explain what you have built in simple technical terms.
 
-**Audience:** frontend engineers moving to full-stack, self-taught engineers, and anyone who ships
-product but has not been formally taught system design. Every lesson has a key-terms box, so you
-learn to speak the language as well as think it.
+**Audience:** anyone who ships product but has not been formally taught system design,
+self-taught engineers, frontend engineers moving to full-stack, or anyone preparing for system
+design interviews. These notes present the subject from first principles, without the jargon and
+complexity that make it overwhelming, so you walk into an interview comfortable.
 
 ---
 

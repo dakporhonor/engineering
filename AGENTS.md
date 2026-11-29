@@ -181,8 +181,10 @@ voice without changing a fact.
 
 ## Writing standard
 
-- **Who it is for.** Frontend engineers moving to full-stack, self-taught engineers, and anyone who
-  ships product but was never formally taught system design. Assume they know the browser, HTTP
+- **Who it is for.** Anyone who ships product but was never formally taught system design,
+  self-taught engineers, frontend engineers moving to full-stack, and anyone preparing for system
+  design interviews. Present each subject from first principles, without the jargon and complexity
+  that make it overwhelming, so the reader walks into an interview comfortable. Assume they know the browser, HTTP
   from the client side and a framework; assume nothing about servers, databases or distributed
   systems. Bridge from what a frontend engineer already knows when it helps.
 
