@@ -91,6 +91,11 @@ Two customers book the last slot at the same moment. Walk through what happens a
 </details>
 ```
 
+### Writing a lesson or capstone
+
+Always through the `lesson-writer` skill (`.claude/skills/lesson-writer/SKILL.md`): research, real
+case, draft, checks, hand back — in that order.
+
 ## Writing standard
 
 - **Simple technical terms.** Write so the reader can explain it aloud in an interview. Define a

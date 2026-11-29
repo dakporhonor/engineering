@@ -26,6 +26,10 @@ lessons (stage 3). See `AGENTS.md` § "How the project evolves".
 - **Every page has a social preview card** (Open Graph / X card image), generated at build time
   from the lesson's title and part, so a link shared on LinkedIn or X shows a clean card instead
   of a bare URL.
+- **Every lesson and capstone is written through the `lesson-writer` skill**
+  (`.claude/skills/lesson-writer/SKILL.md`): research primary sources first, write to the
+  contract, rewrite Roost cases as public-safe patterns, check before handing back. Lesson 0.2 is
+  its first use.
 
 ## Non-goals (this stage)
 
@@ -86,6 +90,8 @@ lessons (stage 3). See `AGENTS.md` § "How the project evolves".
 - `blog.viaroost.com/engineering/system-design` shows the curriculum.
 - Lesson 0.2 renders with a diagram as SVG, a drill with revealable answer and rubric, and appears in
   search.
+- Lesson 0.2 was written through the `lesson-writer` skill, and its check results (public-repo scan,
+  build, sources) are reported.
 - A lesson with broken frontmatter fails the build, locally and in the deploy.
 - A push to `main` deploys; a push to another branch gets a preview URL.
 - Lighthouse performance on mobile is 90 or above for a lesson page.
