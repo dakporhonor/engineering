@@ -47,6 +47,13 @@ them — read them.
 
 ## 4. Draft
 
+### Voice — write it in the owner's voice from the first draft
+
+Read `.private/voice.md` before drafting (if it is missing, use the fallback register in
+`lesson-review` § 0, and say so). Draft to the shape in `lesson-review` § 2, "What an enjoyable
+lesson is": open on a moment, turn each section on a real question, carry one example through,
+short sentences, every claim sourced. `lesson-review` then polishes; it should not have to rewrite.
+
 ### A lesson
 
 Frontmatter and the eight sections exactly as `AGENTS.md` § "The lesson contract" defines them,
@@ -105,6 +112,8 @@ All must pass; report each result.
 ## 6. Hand back
 
 - Set `status: draft` and `last_verified` to today.
+- Name the voice version used (the version line of `.private/voice.md`, or "fallback register").
+- Next step is `lesson-review`; say so.
 - Tell the owner what the lesson covers, the sources leaned on most, any fact left out as
   unverified, and the check results.
 - `status: reviewed` is set only after the owner has read it. Commit only when asked.
