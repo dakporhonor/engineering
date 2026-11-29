@@ -6,12 +6,14 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "sync": "node scripts/sync-content.ts",
+    "dev": "npm run sync && astro dev",
+    "build": "npm run sync && astro build",
     "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/starlight": "0.43.2",
-    "astro": "7.4.13"
+    "astro": "7.4.13",
+    "yaml": "2.9.1"
   }
 }
