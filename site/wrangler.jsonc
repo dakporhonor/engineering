@@ -1,0 +1,15 @@
+// Cloudflare Workers static assets: serves site/dist. No Worker script, so
+// every request is a free static-asset request. Never add `main`,
+// `run_worker_first` or Workers Caching — each makes requests billable.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "engineering-blog",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "blog.viaroost.com", "custom_domain": true }],
+  "preview_urls": true,
+  "previews": {}
+}

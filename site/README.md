@@ -48,3 +48,25 @@ No automated tests yet. To see the gates fail on purpose:
 | 2026-11-29 | Lighthouse mobile performance, lesson 0.2, local preview (simulated throttling) | 100 — FCP 1.4 s, LCP 1.4 s, TBT 0 ms, CLS 0 |
 | 2026-11-29 | Search "deep dive" | lesson 0.2 first, then the curriculum |
 | 2026-11-29 | JavaScript off, 390 px wide | diagram visible, model answer opens |
+
+## Deploy
+
+GitHub Actions (`.github/workflows/deploy.yml`) builds on every push, because Cloudflare's build
+image has no browser for diagram rendering, then deploys `dist/` to Cloudflare Workers static
+assets with the Wrangler pinned in `package.json`:
+
+- push to `main` → `wrangler deploy` → `https://blog.viaroost.com`
+- push to any other branch → `wrangler preview --name <branch>` → a preview URL in the run log
+- a lesson that breaks the contract or a diagram that does not parse fails the build, so nothing
+  deploys
+
+Cost: static-asset requests on Workers are free and unlimited (Cloudflare pricing, checked
+2026-11-29). `wrangler.jsonc` has no Worker script; keep it that way.
+
+### One-time setup (owner)
+
+1. Cloudflare dashboard → My Profile → API Tokens → create a token from the "Edit Cloudflare
+   Workers" template, limited to your account and the `viaroost.com` zone.
+2. GitHub → this repo → Settings → Secrets and variables → Actions → add `CLOUDFLARE_API_TOKEN`
+   (the token) and `CLOUDFLARE_ACCOUNT_ID` (from the Cloudflare dashboard's account home).
+3. Make sure no DNS record exists for `blog.viaroost.com`; the first deploy creates it.
