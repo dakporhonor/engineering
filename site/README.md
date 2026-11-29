@@ -33,8 +33,10 @@ clears Astro's content cache (`--force`) so pages are never served from a stale 
 
 Every `mermaid` block renders to inline SVG on a light panel. A diagram never shrinks below 70% of
 its natural size; a wider one scrolls sideways inside its own frame (`src/rehype-diagram-frame.ts`).
-Draw diagrams horizontal and small. For a mechanism too big for one, use slides — pure CSS, so they
-work without JavaScript; on a phone they stack:
+Draw diagrams horizontal and small; when one is too wide, group nodes into subgraph columns
+(`subgraph … direction TB` inside `flowchart LR`) rather than splitting it. Slides are only for a
+build-up — the simple case first, each next slide adding a layer. Each slide gets ‹ › links and a
+"2 / 3" counter (`src/remark-slides.ts`), plain links, so they work without JavaScript:
 
 ````markdown
 <div class="slides">

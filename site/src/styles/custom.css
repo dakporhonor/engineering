@@ -13,9 +13,9 @@
   margin-inline: auto;
 }
 
-/* Slides: a run of small diagrams shown one at a time, swiped or scrolled
-   sideways. Pure CSS, so it works without JavaScript. Author it as
-   <div class="slides"> with one mermaid block per slide, each with a title. */
+/* Build-up slides: each slide adds a layer to the one before. The container
+   scrolls sideways with snap; the ‹ › links in each slide's bar jump to the
+   neighbouring slide, so it works without JavaScript (see remark-slides). */
 .sl-markdown-content .slides {
   display: flex;
   gap: 1rem;
@@ -24,26 +24,42 @@
   align-items: flex-start;
   padding-bottom: 0.5rem;
 }
-.sl-markdown-content .slides > .diagram {
+.sl-markdown-content .slides > .slide {
   flex: 0 0 100%;
+  min-width: 0;
   scroll-snap-align: center;
+  scroll-margin-top: 6rem;
+}
+.sl-markdown-content .slide > .diagram {
   margin: 0;
 }
-.sl-markdown-content .slides::after {
-  content: '';
-  flex: 0 0 1px;
+.sl-markdown-content .slide-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
 }
-
-/* On a narrow screen a slide would scroll sideways inside a carousel that also
-   scrolls sideways. Stack the slides instead; each still scrolls on its own. */
-@media (max-width: 50rem) {
-  .sl-markdown-content .slides {
-    display: block;
-    overflow-x: visible;
-  }
-  .sl-markdown-content .slides > .diagram + .diagram {
-    margin-top: 1rem;
-  }
+.sl-markdown-content .slide-nav a,
+.sl-markdown-content .slide-nav span.slide-prev,
+.sl-markdown-content .slide-nav span.slide-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+.sl-markdown-content .slide-nav a {
+  border: 1px solid var(--sl-color-gray-5);
+  color: var(--sl-color-white);
+}
+.sl-markdown-content .slide-nav a:hover {
+  border-color: var(--sl-color-accent);
 }
 
 /* Code tabs: radio buttons and labels, so a reader can switch between the

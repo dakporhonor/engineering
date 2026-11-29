@@ -8,6 +8,7 @@ import { courseSync } from './src/course-sync-integration.ts';
 import { rehypeDiagramFrame } from './src/rehype-diagram-frame.ts';
 import { remarkCodeTabs } from './src/remark-code-tabs.ts';
 import { remarkMockInterview } from './src/remark-mock-interview.ts';
+import { remarkSlides } from './src/remark-slides.ts';
 
 // Written by scripts/sync-content.ts, which `npm run build` and `npm run dev` run first.
 /** @type {{ slug: string; title: string }[]} */
@@ -19,8 +20,15 @@ export default defineConfig({
   redirects: { '/engineering': '/' },
   // Diagrams become inline SVG at build time, so no script is needed to see them.
   markdown: {
-    remarkPlugins: [remarkCodeTabs, remarkMockInterview, remarkMermaidPre],
-    rehypePlugins: [[rehypeMermaid, { strategy: 'inline-svg' }], rehypeDiagramFrame],
+    remarkPlugins: [remarkCodeTabs, remarkMockInterview, remarkSlides, remarkMermaidPre],
+    rehypePlugins: [[
+        rehypeMermaid,
+        {
+          strategy: 'inline-svg',
+          // Tighter than Mermaid's defaults (50, 50, 15) so diagrams fit the column.
+          mermaidConfig: { flowchart: { nodeSpacing: 28, rankSpacing: 36, padding: 8 } },
+        },
+      ], rehypeDiagramFrame],
   },
   integrations: [
     courseSync(),
