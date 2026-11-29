@@ -7,6 +7,7 @@ import { remarkMermaidPre } from './src/remark-mermaid-pre.ts';
 import { courseSync } from './src/course-sync-integration.ts';
 import { rehypeDiagramFrame } from './src/rehype-diagram-frame.ts';
 import { remarkCodeTabs } from './src/remark-code-tabs.ts';
+import { remarkMockInterview } from './src/remark-mock-interview.ts';
 
 // Written by scripts/sync-content.ts, which `npm run build` and `npm run dev` run first.
 /** @type {{ slug: string; title: string }[]} */
@@ -18,7 +19,7 @@ export default defineConfig({
   redirects: { '/engineering': '/' },
   // Diagrams become inline SVG at build time, so no script is needed to see them.
   markdown: {
-    remarkPlugins: [remarkCodeTabs, remarkMermaidPre],
+    remarkPlugins: [remarkCodeTabs, remarkMockInterview, remarkMermaidPre],
     rehypePlugins: [[rehypeMermaid, { strategy: 'inline-svg' }], rehypeDiagramFrame],
   },
   integrations: [

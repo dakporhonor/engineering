@@ -117,6 +117,30 @@ lines at most), runnable, no framework scaffolding.
 - **Pseudocode** only when the language does not matter (an algorithm in the abstract).
 - Exercises give the interface and the tests, never the solution code.
 
+### Mock interview format
+
+Any course may show a scripted interview session. It uses this exact shape, for every topic, so a
+program — the planned AI interviewer and its knowledge bank — can split it into steps, turns and
+coaching notes:
+
+```markdown
+<div class="mock-interview">
+
+#### ① Requirements · 00:00–05:00
+
+**Interviewer:** Design a leaderboard for a mobile game.
+
+**Candidate:** Before I draw anything, who reads it, and how fresh must it be?
+
+> **Why this works:** asks the question that decides the design before proposing one.
+
+</div>
+```
+
+One `####` heading per step (number, name, time range); one paragraph per turn, starting
+`**Interviewer:**` or `**Candidate:**`; one `> **Why this works:**` line per key move. No lists,
+tables or code inside a turn. The session does not count toward the lesson's word limit.
+
 ### Drill format
 
 Plain Markdown, so it works in any site engine:
