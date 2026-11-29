@@ -62,8 +62,11 @@ last_verified: 2026-11-29      # date facts and sources were last checked
 2. **Mental model** — one sentence or picture the reader can hold in their head.
 3. **Diagram** — Mermaid source in a fenced `mermaid` block. Never an image of a diagram.
    Horizontal by default (`flowchart LR`, `direction LR`), unless the shape makes that unreadable.
-   A diagram must stay readable in a ~600 px column: when it would not, split it into slides
-   (`<div class="slides">` holding one small titled `mermaid` block per slide; see `site/README.md`).
+   A diagram must stay readable in a ~600 px column: when it would not, shorten labels or group
+   nodes into subgraph columns so it still reads left to right as one diagram. Use slides
+   (`<div class="slides">`, one titled `mermaid` block per slide; see `site/README.md`) only for a
+   build-up: slide 1 is the simple case and each next slide adds a layer to the one before. Never
+   cut one diagram into parts just because it is wide.
 4. **Real case** — how Roost met this problem, written as a pattern (see the rules above). Omit the
    section, do not invent one, when Roost has no real case.
 5. **Trade-offs** — what each option costs and when you would choose differently. Every
@@ -188,8 +191,10 @@ voice without changing a fact.
 - **Any system, not one product.** The course teaches how to design any system; it is not "how to
   build a booking platform". Each lesson's running example is the system that best shows its
   concept — a chat app, a feed, a payments flow, a video service, a ride-hailing map, an AI
-  assistant — and examples vary from lesson to lesson. A booking or salon setting is used only
-  when it is genuinely the best fit, and never as the course's default.
+  assistant, a reminder — and examples vary from lesson to lesson. Prefer everyday features most
+  developers have built or used (notifications, uploads, login, a feed) over exotic ones. No single
+  product setting — booking included — becomes the course's default; keep one only where it is a
+  good fit for the concept.
 - **Roost is a source of cases, not the subject.** The Real case section may draw on any Roost
   subsystem — scheduling, payments and money, messaging and channels, the AI agent, metrics,
   records — not only booking. Roost never supplies a lesson's running example.

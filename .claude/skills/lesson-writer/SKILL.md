@@ -74,9 +74,10 @@ reading. File: `<course>/lessons/<id>-<slug>.md`.
 - **Diagram** is Mermaid source in a `mermaid` fence. One diagram that shows the mechanism beats
   three that show boxes. Draw it horizontal (`flowchart LR`; `direction LR` for an ER diagram)
   unless that cannot be read. Keep each diagram readable in a ~600 px column: short labels broken
-  with `<br/>`, at most about four boxes across. When the mechanism needs more, split it into
-  slides — `<div class="slides">` holding one titled `mermaid` block per slide, each one step of
-  the story (format in `site/README.md`). After the build, a diagram wider than about 860 px
+  with `<br/>`, at most about four boxes across. When it is too wide, shorten labels or group
+  nodes into subgraph columns (`subgraph … direction TB` inside a `flowchart LR`) so it stays one
+  diagram. Slides (`<div class="slides">`, format in `site/README.md`) are only for a build-up:
+  the simple case first, each next slide adding a layer to the one before. After the build, a diagram wider than about 860 px
   scrolls sideways; treat that as a sign to split it.
 - **Drills**: at least two interview questions and one hands-on exercise. The first question tests
   the cold answer; the second is a follow-up, redirect or twist on it. Each question uses the
