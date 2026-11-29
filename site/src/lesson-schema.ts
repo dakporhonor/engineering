@@ -11,7 +11,10 @@ export const lessonSchema = z.object({
   prerequisites: z.array(z.string()),
   objectives: z.array(z.string().min(1)).min(1),
   status: z.enum(['draft', 'reviewed']),
-  last_verified: z.coerce.date(),
+  // YAML gives a Date for 2026-11-29; a blank value is null, which must not pass as 1970.
+  last_verified: z
+    .union([z.date(), z.string().min(1)], { message: 'must be a date, e.g. 2026-11-29' })
+    .pipe(z.coerce.date({ message: 'must be a date, e.g. 2026-11-29' })),
 });
 
 export type Lesson = z.infer<typeof lessonSchema>;

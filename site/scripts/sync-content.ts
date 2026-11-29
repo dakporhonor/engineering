@@ -14,6 +14,7 @@ import { validateLesson } from '../src/lesson-schema.ts';
 export type Course = { slug: string; title: string; lessons: { id: string; slug: string }[]; listed: number };
 
 const SKIP = new Set(['site', 'docs', 'node_modules']);
+const COURSE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const LESSON_FILE = /^(\d+\.\d+)-([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/;
 
 function splitFrontmatter(text: string, file: string): { data: Record<string, unknown>; body: string } {
@@ -34,7 +35,13 @@ function discoverCourses(root: string): string[] {
   return readdirSync(root, { withFileTypes: true })
     .filter((d) => d.isDirectory() && !d.name.startsWith('.') && !SKIP.has(d.name))
     .filter((d) => existsSync(join(root, d.name, 'CURRICULUM.md')))
-    .map((d) => d.name)
+    .map((d) => {
+      // The folder name is the URL, so it must already be URL-safe.
+      if (!COURSE_SLUG.test(d.name)) {
+        throw new Error(`${d.name}/: course folders are named in lowercase-kebab, e.g. system-design — rename the folder`);
+      }
+      return d.name;
+    })
     .sort();
 }
 
@@ -55,7 +62,8 @@ function syncCourse(root: string, slug: string, outDir: string): Course {
   const lessonsDir = join(root, slug, 'lessons');
   const files = existsSync(lessonsDir) ? readdirSync(lessonsDir).filter((f) => f.endsWith('.md')).sort() : [];
   const seenIds = new Map<string, string>();
-  const seenSlugs = new Map<string, string>();
+  // `index` is the curriculum page's slug, so no lesson may take it.
+  const seenSlugs = new Map<string, string>([['index', `${slug}/CURRICULUM.md`]]);
   const lessons: { id: string; slug: string; order: number }[] = [];
 
   for (const name of files) {
