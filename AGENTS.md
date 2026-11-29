@@ -204,6 +204,10 @@ voice without changing a fact.
   developers have built or used (notifications, uploads, login, a feed) over exotic ones. No single
   product setting — booking included — becomes the course's default; keep one only where it is a
   good fit for the concept.
+- **Currency neutral.** Lessons write amounts without a currency symbol ("a 5,000 deposit"), so
+  readers anywhere see themselves in the example. Where the unit matters, say "the currency's
+  smallest unit" and give several at once (cents, pence, kobo). The Real case says "one currency"
+  rather than naming it.
 - **Roost is a source of cases, not the subject.** The Real case section may draw on any Roost
   subsystem — scheduling, payments and money, messaging and channels, the AI agent, metrics,
   records — not only booking. Roost never supplies a lesson's running example.
