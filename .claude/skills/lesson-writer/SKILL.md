@@ -62,6 +62,10 @@ reading. File: `<course>/lessons/<id>-<slug>.md`.
 
 - **What breaks** starts from a system that works and pushes it until it fails. The concept enters
   as the fix.
+- **Key terms** go in a `:::note[Key terms]` box right after What breaks (format in `AGENTS.md`):
+  every technical term the lesson uses, one plain sentence each, in the order the lesson uses them.
+  The reader is a frontend or self-taught engineer learning to speak the language in interviews.
+  Each definition is checked against the sources like any other fact.
 - **Diagram** is Mermaid source in a `mermaid` fence. One diagram that shows the mechanism beats
   three that show boxes. Draw it horizontal (`flowchart LR`; `direction LR` for an ER diagram)
   unless that cannot be read. Keep each diagram readable in a ~600 px column: short labels broken

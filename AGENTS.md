@@ -55,6 +55,10 @@ last_verified: 2026-11-29      # date facts and sources were last checked
 
 1. **What breaks** — the concrete failure that makes the concept necessary. Start from a system that
    works, then push it until it fails.
+   **Key terms box** — right after What breaks, a `:::note[Key terms]` box (format below) defining
+   every technical term the lesson uses, one plain sentence each, the way you would say it in an
+   interview. It is the reader's vocabulary for the topic; the text still defines a term where it
+   first appears.
 2. **Mental model** — one sentence or picture the reader can hold in their head.
 3. **Diagram** — Mermaid source in a fenced `mermaid` block. Never an image of a diagram.
    Horizontal by default (`flowchart LR`, `direction LR`), unless the shape makes that unreadable.
@@ -69,6 +73,19 @@ last_verified: 2026-11-29      # date facts and sources were last checked
    real interviewer pushes past the first answer.
 7. **Exit test** — three to five questions the reader should answer cold, without notes.
 8. **Further reading** — primary sources first.
+
+### Key terms format
+
+```markdown
+:::note[Key terms]
+- **Latency** — how long one request takes, from sending it to getting the answer.
+- **Throughput** — how many requests the system finishes per second.
+:::
+```
+
+One term per line, in the order the lesson uses them. Each definition is one sentence a reader can
+say aloud. Use the course's one word per concept; a synonym an interviewer may use goes in brackets
+after the term, e.g. **Requests per second (QPS)**.
 
 ### Drill format
 
@@ -104,6 +121,11 @@ case, draft, checks, hand back — in that order. Then through the `lesson-revie
 voice without changing a fact.
 
 ## Writing standard
+
+- **Who it is for.** Frontend engineers moving to full-stack, self-taught engineers, and anyone who
+  ships product but was never formally taught system design. Assume they know the browser, HTTP
+  from the client side and a framework; assume nothing about servers, databases or distributed
+  systems. Bridge from what a frontend engineer already knows when it helps.
 
 - **Simple technical terms.** Write so the reader can explain it aloud in an interview. Define a
   term the first time it appears; one concept, one word, throughout a course.

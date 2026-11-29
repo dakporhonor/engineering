@@ -28,7 +28,8 @@ and should be able to say every idea aloud in an interview.
 
 The edit touches prose only. These come out unchanged, or the change is reported to the owner:
 
-- Frontmatter, section headings and their order, and every `<details>` block's structure.
+- Frontmatter, section headings and their order, every `<details>` block's structure, and the
+  Key terms box (its terms and their meaning; wording may be made plainer).
 - Every number, unit, quote, link, code span and term definition.
 - The Mermaid source.
 - Drill rubrics and their points, model answers' technical content, exit-test questions.

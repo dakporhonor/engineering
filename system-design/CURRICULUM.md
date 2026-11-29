@@ -6,7 +6,9 @@ anchored in a real production system (Roost) and finished with interview mocks.
 **Goal:** after this course you can design any system on a whiteboard, defend every trade-off, and
 explain what you have built in simple technical terms.
 
-**Audience:** engineers who ship product but have not been formally taught system design.
+**Audience:** frontend engineers moving to full-stack, self-taught engineers, and anyone who ships
+product but has not been formally taught system design. Every lesson has a key-terms box, so you
+learn to speak the language as well as think it.
 
 ---
 
@@ -93,6 +95,10 @@ flowchart LR
 | 2.14 | Deploying and operating — containers, rolling deploys, rollback, safe migrations, backups, RPO/RTO | pinned image tags, migrate-before-deploy |
 | 2.15 | Security basics — OWASP Top 10, secrets, encryption in transit and at rest, least privilege | |
 | 2.16 | Search — inverted index, full-text search, autocomplete with a trie | |
+| 2.17 | Backend for frontend and API composition — BFF, aggregator, gateway composition, over- and under-fetching | |
+| 2.18 | Resilience patterns — bulkhead, load shedding, graceful degradation, fallbacks | |
+| 2.19 | Changing a live system — strangler fig, branch by abstraction, feature flags, dark launches | |
+| 2.20 | Sidecars and service mesh — sidecar, ambassador, what a mesh takes off the app | |
 
 ## Part 3 — Advanced: distributed systems
 
@@ -107,6 +113,8 @@ flowchart LR
 | 3.7 | Probabilistic data structures — Bloom filter, HyperLogLog, count-min sketch | |
 | 3.8 | Multi-region and edge | |
 | 3.9 | Multi-tenant SaaS at scale — noisy neighbours, tenant isolation | many businesses on one platform |
+| 3.10 | CQRS — separate write and read models, read models built from events | |
+| 3.11 | Event sourcing — the log as the source of truth, replay, snapshots, when not to | |
 
 ## Part 4 — AI systems
 
@@ -197,6 +205,45 @@ shows the method transfers to systems never studied.
 | 6.2 | Five war stories in STAR form — double-booking, payment idempotency, the outbox, agent tool calling, deploy safety |
 | 6.3 | Trade-off probes — "why not microservices?", "what breaks at 100×?", "what would you change?" |
 
+## Patterns index
+
+The course derives every pattern from the failure it fixes, so patterns live inside the lessons.
+This index names them, so you can recognise one in an interview and find where it is taught.
+
+| Pattern | What it fixes, in one line | Lesson |
+|---------|----------------------------|--------|
+| Reverse proxy | Many apps behind one address; the client stops choosing the server | 1.2 |
+| Load balancer | One server cannot take all the traffic or survive alone | 1.2, 2.3 |
+| Presigned URL | Large uploads should not pass through the app server | 1.9 |
+| CDN | Static bytes served far from the reader are slow and expensive | 1.9, 2.4 |
+| Denormalisation, materialized view | A read is too slow when it joins every time | 1.4 |
+| Cache-aside, read-through, write-through, write-back | The database cannot serve every read | 2.4 |
+| Queue-based load levelling, competing consumers | Bursts of work arrive faster than workers finish | 2.5 |
+| Retry with backoff, dead-letter queue | Calls fail, and naive retries make it worse | 2.5 |
+| Backpressure | A fast producer drowns a slow consumer | 2.5 |
+| Idempotency key | A retried request must not do the work twice | 2.6 |
+| Optimistic and pessimistic locking | Two writers change the same row at once | 2.7 |
+| Ledger, double entry | Money must be traceable and never silently change | 2.8 |
+| Token bucket, sliding window | One client can exhaust shared capacity | 2.10 |
+| API gateway | Many services, one entry point for clients | 2.11 |
+| Modular monolith, microservices, event-driven | How to split a system as it grows | 2.11 |
+| Timeout, circuit breaker | A slow dependency drags the caller down with it | 2.12 |
+| Expand and contract | A schema or API change would break live clients | 1.3, 2.14 |
+| Backend for frontend (BFF) | One API cannot fit a phone app, a web app and a partner equally | 2.17 |
+| Bulkhead, load shedding, graceful degradation | One failing part takes the whole system down | 2.18 |
+| Strangler fig, feature flags | A rewrite cannot ship all at once | 2.19 |
+| Sidecar, service mesh | Every service re-implements the same network plumbing | 2.20 |
+| Leader and follower replication | One database copy is a single point of failure and a read limit | 3.1 |
+| Sharding, consistent hashing | One machine cannot hold all the data | 3.3 |
+| Saga, transactional outbox, change data capture | A change spans services that share no transaction | 3.4 |
+| Leader election, distributed lock, fencing token | Only one node may act at a time | 3.5 |
+| CQRS | Reads and writes need different shapes and scale | 3.10 |
+| Event sourcing | You need the full history, not just the current state | 3.11 |
+| Fan-out on write, fan-out on read | Delivering one post to many followers | C7 |
+| Retrieval-augmented generation (RAG) | A model must answer from your documents | 4.5 |
+| Agent loop, tool calling | A model must take actions, not just write text | 4.3, 4.4 |
+| Semantic cache, model routing | Model calls are slow and expensive | 4.2 |
+
 ## Glossary
 
 One-sentence entries for topics that need recognition, not depth: OSI model, checksums, gossip
@@ -206,7 +253,7 @@ protocol, peer-to-peer, heartbeats, serverless cold starts and similar.
 
 ## Pace
 
-Roughly 50 lessons at four a week is about twelve weeks. Part 0 comes first, and one full mock runs
+Roughly 55 lessons at four a week is about fourteen weeks. Part 0 comes first, and one full mock runs
 every week from week 2 in parallel with the lessons, so interviews can start before the course ends.
 
 ## Further reading
