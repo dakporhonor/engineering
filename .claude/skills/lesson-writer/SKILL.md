@@ -57,7 +57,9 @@ reading. File: `<course>/lessons/<id>-<slug>.md`.
   as the fix.
 - **Diagram** is Mermaid source in a `mermaid` fence. One diagram that shows the mechanism beats
   three that show boxes.
-- **Drills** use the `<details>` format with a model answer and a rubric with points.
+- **Drills**: at least two interview questions and one hands-on exercise. The first question tests
+  the cold answer; the second is a follow-up, redirect or twist on it. Each question uses the
+  `<details>` format with a model answer and a rubric with points.
 - **Exit test**: three to five questions answerable cold, each tied to an objective.
 - Plain, simple technical English the reader could say aloud in an interview. Define each term on
   first use.

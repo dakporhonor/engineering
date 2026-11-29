@@ -24,7 +24,8 @@ fix — so a problem you have never seen is still solvable from its constraints.
 3. **Diagram** — Mermaid flow, sequence or architecture diagram
 4. **Real case** — where a production system (Roost) met it, and why it was built that way
 5. **Trade-offs** — what the choice costs, and when you would choose differently
-6. **Drill** — one interview question and one hands-on exercise
+6. **Drill** — two interview questions (a cold one, then a follow-up or twist) and one hands-on
+   exercise
 
 ### Real cases are written as patterns
 

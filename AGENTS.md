@@ -61,7 +61,9 @@ last_verified: 2026-11-29      # date facts and sources were last checked
    section, do not invent one, when Roost has no real case.
 5. **Trade-offs** — what each option costs and when you would choose differently. Every
    recommendation names its cost.
-6. **Drill** — at least one interview question and one hands-on exercise, in the format below.
+6. **Drill** — at least two interview questions and one hands-on exercise, in the format below.
+   The first tests the cold answer; the second tests a follow-up, redirect or twist, the way a
+   real interviewer pushes past the first answer.
 7. **Exit test** — three to five questions the reader should answer cold, without notes.
 8. **Further reading** — primary sources first.
 
