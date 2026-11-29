@@ -1,0 +1,8 @@
+node_modules/
+site/dist/
+site/.astro/
+site/src/content/docs/
+site/src/generated/
+.private/
+.superpowers/
+.DS_Store

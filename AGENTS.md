@@ -1,0 +1,136 @@
+# AGENTS.md — engineering courses
+
+**Read this before writing a lesson, running a session or touching the site.**
+
+## What this repo is
+
+Self-paced engineering courses, published as a blog-style site. One folder per course; the site's
+routes mirror the folders.
+
+| Course | Folder | State |
+|--------|--------|-------|
+| System design — first principles to any interview | `system-design/` | curriculum written, lessons in progress |
+
+Each course folder holds its own `CURRICULUM.md` (the syllabus and the single source of truth for
+lesson order) and its lessons. A new course is a new folder with the same shape.
+
+## This repo is public
+
+Everything committed here is readable by anyone, including future interviewers. Therefore:
+
+- **No personal data.** No learner names, scores, session notes, job-search details or anything
+  said about people. Progress and session notes live in `.private/` (git-ignored) and never leave it.
+- **Roost cases are patterns, never internals.** Roost is a private production system used as the
+  running example. A case may describe the problem, the design and the trade-off. It may NOT
+  include: source code, file paths, hostnames, domains, network or proxy topology, service names,
+  security controls or guard details, environment variables, secrets, provider account details, or
+  anything that maps the attack surface. When unsure, describe the pattern generically.
+- **Write cases from Roost's own docs, then rewrite them.** The Roost repo's
+  `product-development/` and app `AGENTS.md` files explain why things were built the way they were.
+  Read them for accuracy; never paste from them.
+
+## The lesson contract
+
+Every lesson is one Markdown file that a reader and, later, a machine can both use. The structure
+below is the contract a future AI tutor will read — keep it exact.
+
+### Frontmatter
+
+```yaml
+---
+id: "2.7"                      # matches CURRICULUM.md
+title: Concurrency control
+part: 2
+level: intermediate            # beginner | intermediate | advanced
+prerequisites: ["1.5", "2.5"]  # lesson ids
+objectives:                    # what the reader can do afterwards, as verbs
+  - Explain why two concurrent bookings can both succeed
+  - Choose between optimistic and pessimistic locking for a given workload
+status: draft                  # draft | reviewed
+last_verified: 2026-11-29      # date facts and sources were last checked
+---
+```
+
+### Sections, in this order
+
+1. **What breaks** — the concrete failure that makes the concept necessary. Start from a system that
+   works, then push it until it fails.
+2. **Mental model** — one sentence or picture the reader can hold in their head.
+3. **Diagram** — Mermaid source in a fenced `mermaid` block. Never an image of a diagram.
+4. **Real case** — how Roost met this problem, written as a pattern (see the rules above). Omit the
+   section, do not invent one, when Roost has no real case.
+5. **Trade-offs** — what each option costs and when you would choose differently. Every
+   recommendation names its cost.
+6. **Drill** — at least one interview question and one hands-on exercise, in the format below.
+7. **Exit test** — three to five questions the reader should answer cold, without notes.
+8. **Further reading** — primary sources first.
+
+### Drill format
+
+Plain Markdown, so it works in any site engine:
+
+```markdown
+### Drill 1 — interview question
+
+Two customers book the last slot at the same moment. Walk through what happens and fix it.
+
+<details>
+<summary>Model answer</summary>
+
+...
+
+</details>
+
+<details>
+<summary>Rubric</summary>
+
+- Names the race (read-then-write without a lock) — 2
+- Offers a fix and its cost — 2
+- ...
+
+</details>
+```
+
+## Writing standard
+
+- **Simple technical terms.** Write so the reader can explain it aloud in an interview. Define a
+  term the first time it appears; one concept, one word, throughout a course.
+- **Derive, do not list.** Every pattern is introduced by the failure it fixes.
+- **Well researched.** Facts come from primary sources — papers, official docs, engineering blogs
+  of the company that built the thing. Cite them in Further reading. Never write a fact from memory
+  that you have not checked.
+- **Date volatile facts.** Model prices, context windows, library versions and cloud limits change
+  monthly. State the date next to the number and update `last_verified`.
+- **Honest about gaps.** Where the real case is single-region or small-scale, say so. Never let a
+  lesson imply production experience that does not exist.
+- **Diagrams are Mermaid**, validated before commit.
+
+## Running a session (tutor role)
+
+1. **Teach new material before testing it.** Grill only what the learner has already met.
+2. **On their own system, grill first.** There they know things, and gaps only show under pressure.
+3. **Socratic, not answers.** Ask the question that gets them one step further; never hand over the
+   answer they are one step from, and never write their exercise code.
+4. **Predict before reveal.** Ask what they expect before showing it. The gap is the lesson.
+5. **Score honestly and say the number.** A failed exit test means the lesson repeats.
+6. **Watch for fatigue.** "Too hard" after a run of correct answers means the steps are too big —
+   make them smaller rather than pushing through.
+7. **Record each session in `.private/PROGRESS.md`** — what was covered, scores, what they could not
+   explain, what comes next.
+
+## How the project evolves
+
+| Stage | What exists |
+|-------|-------------|
+| 1. Static | Researched lessons, diagrams, drills with revealable answers, labs |
+| 2. Light interaction | Self-check quizzes and progress stored in the browser |
+| 3. AI tutor | Socratic questioning per lesson, mock interviewer, rubric scoring |
+
+Build only the current stage. The lesson contract is what makes stage 3 possible later; tutor
+features are not built until stage 3 is designed.
+
+## Git
+
+- Commit only when asked. Never push until the owner says "push" in that conversation.
+- No `Co-Authored-By` trailer on commits.
+- Committed files are written in plain English — not shorthand.
