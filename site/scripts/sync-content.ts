@@ -17,7 +17,7 @@ const SKIP = new Set(['site', 'docs', 'node_modules']);
 const DRAFT_BANNER =
   'Draft — this lesson has not been reviewed yet. Its facts are sourced, but read it with a critical eye.';
 const COURSE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const LESSON_FILE = /^(\d+\.\d+)-([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/;
+const LESSON_FILE = /^(\d+\.\d+|C\d+)-([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/;
 
 function splitFrontmatter(text: string, file: string): { data: Record<string, unknown>; body: string } {
   const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
@@ -87,20 +87,25 @@ function syncCourse(root: string, slug: string, outDir: string): Course {
     withFrontmatter({ title, sidebar: { label: 'Curriculum', order: 0 } }, curriculumBody),
   );
 
-  const lessonsDir = join(root, slug, 'lessons');
-  const files = existsSync(lessonsDir) ? readdirSync(lessonsDir).filter((f) => f.endsWith('.md')).sort() : [];
+  // Lessons and capstones share the contract's frontmatter and one id space.
+  const files = ['lessons', 'capstones'].flatMap((dir) => {
+    const path = join(root, slug, dir);
+    return existsSync(path)
+      ? readdirSync(path).filter((f) => f.endsWith('.md')).sort().map((name) => ({ dir, name }))
+      : [];
+  });
   const seenIds = new Map<string, string>();
   // `index` is the curriculum page's slug, so no lesson may take it.
   const seenSlugs = new Map<string, string>([['index', `${slug}/CURRICULUM.md`]]);
   const lessons: { id: string; slug: string; order: number }[] = [];
 
-  for (const name of files) {
-    const file = join(slug, 'lessons', name);
+  for (const { dir, name } of files) {
+    const file = join(slug, dir, name);
     const m = name.match(LESSON_FILE);
-    if (!m) throw new Error(`${file}: lesson files are named <id>-<slug>.md, e.g. 2.7-concurrency-control.md`);
+    if (!m) throw new Error(`${file}: lesson files are named <id>-<slug>.md, e.g. 2.7-concurrency-control.md or C4-booking-system.md`);
     const [, fileId, lessonSlug] = m;
 
-    const { data, body } = splitFrontmatter(readFileSync(join(lessonsDir, name), 'utf8'), file);
+    const { data, body } = splitFrontmatter(readFileSync(join(root, slug, dir, name), 'utf8'), file);
     const lesson = validateLesson(data, file, known);
     if (lesson.id !== fileId) throw new Error(`${file}: frontmatter id ${lesson.id} does not match the file name id ${fileId}`);
     if (seenIds.has(lesson.id)) throw new Error(`${file}: id ${lesson.id} is also used by ${seenIds.get(lesson.id)}`);

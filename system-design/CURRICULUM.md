@@ -51,6 +51,7 @@ flowchart LR
   P2 -. unlocks C2–C8 .-> P5
   P5 --> X[Transfer exams]
   P5 --> P6[Part 6<br/>Explain what you built]
+  P2 --> P7[Part 7<br/>Tools]
 ```
 
 ---
@@ -207,6 +208,42 @@ shows the method transfers to systems never studied.
 | 6.1 | Roost explained at three depths — 30 seconds, 5 minutes, 30 minutes, with diagrams |
 | 6.2 | Five war stories in STAR form — double-booking, payment idempotency, the outbox, agent tool calling, deploy safety |
 | 6.3 | Trade-off probes — "why not microservices?", "what breaks at 100×?", "what would you change?" |
+
+## Part 7 — Tools you will be asked about
+
+Lessons teach patterns; interviewers name tools. Each lesson here takes one tool an interviewer
+expects you to reach for, and says what it is built for, how it works underneath at the level
+interviews probe, where it breaks, and what to say when you pick it.
+
+| # | Lesson | Real case |
+|---|--------|-----------|
+| 7.1 | PostgreSQL — when the relational default is right, and where it stops scaling | one database for every domain |
+| 7.2 | Redis — cache, counters, locks, queues and sorted sets in memory | |
+| 7.3 | Kafka — the log, partitions, consumer groups, ordering and retention | |
+| 7.4 | Elasticsearch — inverted index, relevance, and keeping it in sync with the database | |
+
+## Find it by problem
+
+Interviews describe a problem, not a pattern. Start from the problem you hear.
+
+| You hear | The problem | Where it is taught |
+|----------|-------------|--------------------|
+| "millions read it", "mostly reads" | Scaling reads | 2.4, 3.1, C1, C7 |
+| "thousands of writes a second" | Scaling writes | 2.5, 3.3, 7.3 |
+| "one celebrity", "one hot product" | Hot keys | 3.3, C7 |
+| "flash sale", "sudden spike" | Absorbing traffic spikes | 2.5, 2.10, 2.18 |
+| "last seat", "two people at once" | Contention | 2.7, C4 |
+| "never twice", "retries" | Duplicate processing | 2.6, C5 |
+| "live", "instantly", "online status" | Real-time updates | 2.9, C6 |
+| "followers", "timeline" | Fan-out | C7 |
+| "upload a video", "large files" | Large files | 1.9, C9 |
+| "takes minutes", "run at 9 a.m." | Long-running and scheduled work | 2.5, C8 |
+| "spans two services" | Keeping data correct across services | 3.4 |
+| "search", "as you type" | Search and typeahead | 2.16, 7.4 |
+| "nearby", "within 2 km" | Location | C10 |
+| "short code", "unique id" | Generating unique IDs | C1 |
+| "how many views" | Counting at scale | 3.7 |
+| "a region goes down" | Surviving failures | 2.2, 2.18, 3.8 |
 
 ## Patterns index
 

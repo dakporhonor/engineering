@@ -4,7 +4,7 @@
 import { z } from 'astro/zod';
 
 export const lessonSchema = z.object({
-  id: z.string().regex(/^\d+\.\d+$/, 'id must look like "2.7"'),
+  id: z.string().regex(/^(\d+\.\d+|C\d+)$/, 'id must look like "2.7", or "C4" for a capstone'),
   title: z.string().min(1),
   part: z.number().int().min(0),
   level: z.enum(['beginner', 'intermediate', 'advanced']),

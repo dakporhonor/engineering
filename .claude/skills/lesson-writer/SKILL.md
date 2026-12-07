@@ -103,15 +103,18 @@ Same frontmatter (`id` is the capstone id, e.g. `"C4"`; `part: 5`; `level` from 
 1. **Prompt** — the problem as an interviewer states it, no hints.
 2. **Spot the pattern** — signals and principle, inside `<details>` so the cold attempt stays cold.
 3. **Guided pass** — one checkpoint question per framework step, each hint in its own `<details>`.
-4. **Reference design** — with a Mermaid diagram, inside `<details>`.
+4. **Reference design** — inside `<details>`, walked in this order: requirements → core entities →
+   API → high-level design (Mermaid) → data model → deep dives → final architecture (Mermaid) →
+   what each level shows (mid / senior / staff). Each deep dive offers numbered approaches, one
+   marked *(Preferred)* with the reason.
 5. **Diff** — the prompt asking for three misses and why each matters.
 6. **Twists** — three follow-ups, each answer in `<details>`.
 7. **Build a slice** — only when the curriculum marks it: the mechanism to implement, its interface
    and the tests that prove it. No solution code.
 8. **Rubric** — the nine rubric areas from `CURRICULUM.md`, with points.
 
-The site does not publish capstones yet. Write them to `<course>/capstones/<id>-<slug>.md` and tell
-the owner that publishing them needs its own story.
+Write them to `<course>/capstones/<id>-<slug>.md`; the site publishes them beside the lessons,
+with the same draft banner until `status: reviewed`.
 
 ## 5. Check before handing back
 
