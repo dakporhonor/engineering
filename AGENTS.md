@@ -10,6 +10,7 @@ routes mirror the folders.
 | Course | Folder | State |
 |--------|--------|-------|
 | System design — first principles to any interview | `system-design/` | curriculum written, lessons in progress |
+| Frontend design — interview ready in an hour | `frontend-design/` | curriculum written, lessons in progress |
 
 Each course folder holds its own `CURRICULUM.md` (the syllabus and the single source of truth for
 lesson order) and its lessons. A new course is a new folder with the same shape.
@@ -59,7 +60,8 @@ last_verified: 2026-11-29      # date facts and sources were last checked
    every technical term the lesson uses, one plain sentence each, the way you would say it in an
    interview. It is the reader's vocabulary for the topic; the text still defines a term where it
    first appears.
-2. **Mental model** — one sentence or picture the reader can hold in their head.
+2. **Mental model** — one sentence or picture the reader can hold in their head, then one line
+   of scope: what the lesson makes the reader able to do in the room, and what it does not.
 3. **Diagram** — Mermaid source in a fenced `mermaid` block. Never an image of a diagram.
    Horizontal by default (`flowchart LR`, `direction LR`), unless the shape makes that unreadable.
    A diagram must stay readable in a ~600 px column: when it would not, shorten labels or group
@@ -71,11 +73,63 @@ last_verified: 2026-11-29      # date facts and sources were last checked
    section, do not invent one, when Roost has no real case.
 5. **Trade-offs** — each one a short "X or Y?": what you gain, what it costs, and when you would
    choose the other. Two to four sentences each; no detail the choice does not depend on.
-6. **Drill** — at least two interview questions and one hands-on exercise, in the format below.
+6. **In the interview** — how the topic plays out in the room, in the format below: time budget,
+   signal words, how candidates fail, what each level shows.
+7. **Drill** — at least two interview questions and one hands-on exercise, in the format below.
    The first tests the cold answer; the second tests a follow-up, redirect or twist, the way a
    real interviewer pushes past the first answer.
-7. **Exit test** — three to five questions the reader should answer cold, without notes.
-8. **Further reading** — primary sources first.
+8. **Exit test** — three to five questions the reader should answer cold, without notes.
+9. **Summary** — a checklist to revise from: five to eight lines, each one thing the reader can now
+   say or do.
+10. **Further reading** — primary sources first.
+
+In the interview and Summary are required from system design Part 2 onward and in every
+frontend design lesson. Lessons written before them (system design 0.2–1.9) gain them in a later
+pass; until then they keep the older eight sections.
+
+### Deep dives and length
+
+Under Diagram, each mechanism is a `###` deep dive told as the life of one request, message or
+page: one scenario, walked step by step, each step raising the problem the next one solves. Each
+option a deep dive offers ends with two short parts:
+
+```markdown
+> **Say it in the room:** "I'd server-render the first screen, because the slowest phones are
+> the ones that wait for our script."
+
+**Reach for it when** the first screen must show before scripts load. **Not when** the page sits
+behind a login and is used all day.
+```
+
+Teaching length — the prose from What breaks through In the interview; the Key terms box, code,
+Mermaid, Drill and later not counted — is about
+2,000–2,500 words for a system design lesson (a 12-minute read) and about 1,000–1,400 words for a
+frontend design lesson (a 7-minute read; that course promises interview readiness in an hour).
+
+### In the interview format
+
+```markdown
+## In the interview
+
+**Time budget.** About five minutes on rendering, then move on unless they push.
+
+**Signal words.**
+- They say "slow networks" or "emerging markets" → server-render the first screen.
+
+**How candidates fail.**
+- Name a framework instead of the reason for it.
+
+**What each level shows.**
+
+| Level | The answer shows |
+|-------|------------------|
+| Mid | Picks a sensible option and says why |
+| Senior | Names the cost of the choice and how they would measure it |
+| Staff | Sets the rule a whole team follows, and how it is enforced |
+```
+
+The structure follows the interview-prep sites the owner studied (Hello Interview, AlgoMaster).
+Only the structure: no text, examples, numbers or diagrams come from them.
 
 ### Key terms format
 

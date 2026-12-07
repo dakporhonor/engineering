@@ -60,7 +60,8 @@ All must pass; report each result.
       is removed.
 - [ ] **Length** — `wc -w` before and after; within 5%.
 - [ ] **Shape** — What breaks is about 150–250 words; each trade-off is a short "X or Y?" with gain,
-      cost and when to choose the other; no citations or standard numbers in the text.
+      cost and when to choose the other; In the interview and Summary are present where the
+      contract requires them; no citations or standard numbers in the text.
 - [ ] **Abbreviations** — every abbreviation in the Key terms box and at its first use in the text
       carries its full name, e.g. TCP (Transmission Control Protocol).
 - [ ] **Design level** — no library defaults, flags, config directives or version quirks unless the

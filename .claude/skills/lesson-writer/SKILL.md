@@ -58,9 +58,15 @@ short sentences, every claim sourced. `lesson-review` then polishes; it should n
 
 ### A lesson
 
-Frontmatter and the eight sections exactly as `AGENTS.md` § "The lesson contract" defines them,
-in order: What breaks, Mental model, Diagram, Real case, Trade-offs, Drill, Exit test, Further
-reading. File: `<course>/lessons/<id>-<slug>.md`.
+Frontmatter and the sections exactly as `AGENTS.md` § "The lesson contract" defines them, in
+order: What breaks, Mental model, Diagram, Real case, Trade-offs, In the interview, Drill, Exit
+test, Summary, Further reading. File: `<course>/lessons/<id>-<slug>.md`.
+
+- **Deep dives** follow `AGENTS.md` § "Deep dives and length": the life of one request, message or
+  page, step by step; each option ends with "Say it in the room" and "Reach for it when … Not
+  when …". Hold the course's teaching length.
+- **In the interview**: time budget, signal words, how candidates fail and what each level shows
+  are this course's view unless a source says so; never present them as survey facts.
 
 - **What breaks** starts from a system that works and pushes it until it fails. The concept enters
   as the fix.
@@ -124,6 +130,8 @@ All must pass; report each result.
 - [ ] **Sources** — every fact traces to `.private/research/<id>.md`, and Further reading lists the
       primary sources.
 - [ ] **Objectives** — every objective is tested by the exit test or a drill.
+- [ ] **Length** — `wc -w` on the teaching part (What breaks through In the interview) is within the
+      course's target in `AGENTS.md` § "Deep dives and length".
 - [ ] **Honesty** — no claim of experience, scale or production use that is not true.
 
 ## 6. Hand back
